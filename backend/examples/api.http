@@ -1,0 +1,59 @@
+### Login
+POST http://localhost:4000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@assets.local",
+  "password": "Password123!"
+}
+
+### List movements
+GET http://localhost:4000/api/movements
+Authorization: Bearer {{token}}
+
+### Create movement
+POST http://localhost:4000/api/movements
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "origin_location_id": 1,
+  "destination_location_id": 2,
+  "items": [
+    { "goods_id": 1, "quantity": 3 },
+    { "goods_id": 2, "quantity": 2 }
+  ]
+}
+
+### Head approve
+POST http://localhost:4000/api/movements/1/approve-head
+Authorization: Bearer {{token}}
+
+### Destination approve
+POST http://localhost:4000/api/movements/1/approve-destination
+Authorization: Bearer {{token}}
+
+### Finalize movement
+POST http://localhost:4000/api/movements/1/finalize
+Authorization: Bearer {{token}}
+
+### Reject movement
+POST http://localhost:4000/api/movements/1/reject
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "reason": "Quantity mismatch found during verification"
+}
+
+### Notifications
+GET http://localhost:4000/api/movements/notifications
+Authorization: Bearer {{token}}
+
+### Export stock overview CSV
+GET http://localhost:4000/api/dashboard/stock-overview/export
+Authorization: Bearer {{token}}
+
+### Audit logs
+GET http://localhost:4000/api/audit-logs?module_name=movement&page=1&limit=20
+Authorization: Bearer {{token}}
